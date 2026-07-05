@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Upload Patient Data | Early Sepsis Detection AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3">Predict Sepsis Risk</h1>
+        <p class="text-muted">
+          Upload hourly ICU patient data as a CSV or PDF to generate an early sepsis
+          risk prediction (6&ndash;12 hours ahead), powered by a GRU deep learning model
+          with SHAP-based explanations.
+        </p>
+
+        {% if model_error %}
+          <div class="alert alert-danger">
+            <strong>Model not loaded:</strong> {{ model_error }}<br>
+            Train the model first with <code>python ml/train.py</code>.
+          </div>
+        {% endif %}
+
+        <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="patient_label" class="form-label">Patient Label / ID (optional)</label>
+            <input type="text" class="form-control" id="patient_label" name="patient_label"
+                   placeholder="e.g. ICU-Bed-12">
+          </div>
+          <div class="mb-3">
+            <label for="patient_file" class="form-label">ICU Time-Series CSV or PDF</label>
+            <input type="file" class="form-control" id="patient_file" name="patient_file" accept=".csv,.pdf" required>
+          </div>
+          <button type="submit" class="btn btn-primary" {% if model_error %}disabled{% endif %}>
+            Analyze Patient
+          </button>
+          <a href="{{ url_for('sample_csv') }}" class="btn btn-outline-secondary">Download Sample CSV</a>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+      <div class="card-body p-4">
+        <h2 class="h5">Required Columns</h2>
+        <p class="text-muted small">
+          One row per hour, sorted chronologically. At least 8 hours of data recommended.
+          PDFs must contain a comma-separated data block or a table with these column
+          headers &mdash; free-form clinical documents (scanned reports, narrative notes)
+          aren't supported; export those to CSV first.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          {% for col in feature_columns %}
+            <span class="badge bg-light text-dark border">{{ col }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Prediction History | Early Sepsis Detection AI{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Prediction History</h1>
+
+{% if not records %}
+  <p class="text-muted">No predictions yet. <a href="{{ url_for('index') }}">Analyze a patient</a> to get started.</p>
+{% else %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle bg-white shadow-sm">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Date (UTC)</th>
+        <th>Risk</th>
+        <th>Category</th>
+        <th>Hours Analyzed</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td>{{ r.patient_label }}</td>
+        <td>{{ r.created_at }}</td>
+        <td>{{ (r.risk_probability * 100) | round(1) }}%</td>
+        <td><span class="badge risk-badge risk-badge-{{ r.risk_category|lower }}">{{ r.risk_category }}</span></td>
+        <td>{{ r.hours_of_data }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('dashboard', prediction_id=r.id) }}">View</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('report', prediction_id=r.id) }}">Report</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

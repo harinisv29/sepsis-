@@ -1,0 +1,30 @@
+body {
+  background-color: #f4f6f9;
+}
+
+.bg-primary-dark {
+  background-color: #0b3d63 !important;
+}
+
+.risk-low { color: #198754; }
+.risk-medium { color: #fd7e14; }
+.risk-high { color: #dc3545; }
+
+.risk-badge {
+  padding: 0.4em 0.8em;
+  font-size: 0.85rem;
+}
+.risk-badge-low { background-color: #198754; color: #fff; }
+.risk-badge-medium { background-color: #fd7e14; color: #fff; }
+.risk-badge-high { background-color: #dc3545; color: #fff; }
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+}

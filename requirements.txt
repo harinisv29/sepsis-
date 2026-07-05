@@ -1,0 +1,11 @@
+flask>=3.0
+torch>=2.6
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+shap>=0.45
+matplotlib>=3.9
+reportlab>=4.2
+joblib>=1.4
+werkzeug>=3.0
+pdfplumber>=0.11
